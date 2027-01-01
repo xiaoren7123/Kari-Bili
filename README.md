@@ -1,6 +1,5 @@
 # 咔哩喵哩（Kari-Bili）
-<img width="200" height="200" alt="Kari-Bili_Light" src="https://github.com/user-attachments/assets/9379426e-172c-4463-87f1-42633801e229" />
-<img width="200" height="200" alt="Kari-Bili_Dark" src="https://github.com/user-attachments/assets/f36dfd4f-4166-4f3a-80d1-c92100e304ed" />
+<img width="128" height="128" alt="Kari-Bili_Light" src="https://github.com/user-attachments/assets/9379426e-172c-4463-87f1-42633801e229" /> <img width="128" height="128" alt="Kari-Bili_Dark" src="https://github.com/user-attachments/assets/f36dfd4f-4166-4f3a-80d1-c92100e304ed" />
 
 咔哩喵哩是面向 Apple Watch 的第三方哔哩哔哩客户端，基于开源的喵哩喵哩（MeowBili）的第三方分支。
 
