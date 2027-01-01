@@ -1,9 +1,9 @@
 # 咔哩喵哩（Kari-Bili）
 <img width="128" height="128" alt="Kari-Bili_Light" src="https://github.com/user-attachments/assets/9379426e-172c-4463-87f1-42633801e229" /> <img width="128" height="128" alt="Kari-Bili_Dark" src="https://github.com/user-attachments/assets/f36dfd4f-4166-4f3a-80d1-c92100e304ed" />
 
-咔哩喵哩是面向 Apple Watch 的第三方哔哩哔哩客户端，基于开源的喵哩喵哩（MeowBili）的第三方分支。
+咔哩喵哩是面向 Apple Watch 的第三方哔哩哔哩客户端，基于开源的喵哩喵哩（MeowBili）的非官方分支。
 
-咔哩喵哩重点打磨手表端的浏览、播放、弹幕、评论与离线缓存体验，并针对 watchOS 的手势、表冠和播放器交互做了大量修补。目前在开发初期，开发者十分需要用户的反馈，以便及时修改内容。
+咔哩喵哩主要使用Deepseek V4.1 Flash模型开发，重点打磨手表端的浏览、播放、弹幕、评论与离线缓存体验，并针对 watchOS 的手势、表冠和播放器交互做了大量修补。目前在开发初期，开发者十分需要用户的反馈，以便及时修改内容。
 
 > 本项目与哔哩哔哩官方没有关联，所有视频、弹幕、评论等内容均来自哔哩哔哩及相应创作者，仅供学习与个人使用。
 
