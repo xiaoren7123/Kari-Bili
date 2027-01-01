@@ -1,0 +1,51 @@
+//
+//
+//  NoticeView.swift
+//  KariBili
+//
+//  Created by memz233 on 2024/2/10.
+//
+//===----------------------------------------------------------------------===//
+//
+// This source file is part of the KariBili open source project
+//
+//  Copyright (c) 2024 Darock Studio and the KariBili project authors
+// Licensed under GNU General Public License v3
+//
+// See https://darock.top/LICENSE.txt for license information
+//
+//===----------------------------------------------------------------------===//
+
+import SwiftUI
+import DarockFoundation
+
+struct NoticeView: View {
+    @State private var noticeDetail = ""
+    var body: some View {
+        List {
+            Text(noticeDetail)
+                .bold()
+        }
+        .onAppear {
+            kariRequestAPI("/bili/notice/detail") { respStr, isSuccess in
+                if isSuccess {
+                    if respStr.apiFixed() != "" {
+                        noticeDetail = respStr.apiFixed().replacingOccurrences(of: "\\n", with: "\n")
+                    } else {
+                        kariRequestAPI("/bili/notice") { respStr, isSuccess in
+                            if isSuccess {
+                                noticeDetail = respStr.apiFixed()
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+struct NoticeView_Previews: PreviewProvider {
+    static var previews: some View {
+        NoticeView()
+    }
+}

@@ -1,0 +1,536 @@
+//
+//
+//  AudioPlayerView.swift
+//  KariBili
+//
+//  Created by memz233 on 2024/2/10.
+//
+//===----------------------------------------------------------------------===//
+//
+// This source file is part of the KariBili open source project
+//
+//  Copyright (c) 2024 Darock Studio and the KariBili project authors
+// Licensed under GNU General Public License v3
+//
+// See https://darock.top/LICENSE.txt for license information
+//
+//===----------------------------------------------------------------------===//
+
+import Combine
+import SwiftUI
+import Dynamic
+import DarockUI
+import Alamofire
+import MediaPlayer
+import AVFoundation
+import DarockFoundation
+import SDWebImageSwiftUI
+
+let globalAudioPlayer = AVPlayer()
+var globalAudioLooper: Any?
+/// 音频已经播到末尾（暂停模式停住、循环模式正在回开头）
+var globalAudioReachedEnd = false
+var nowPlayingVideoId = ""
+var globalAudioCoverUrl: URL?
+
+#if os(watchOS)
+struct AudioControllerView: View {
+    @Environment(\.scenePhase) private var scenePhase
+    @AppStorage("DedeUserID") private var dedeUserID = ""
+    @AppStorage("DedeUserID__ckMd5") private var dedeUserID__ckMd5 = ""
+    @AppStorage("SESSDATA") private var sessdata = ""
+    @AppStorage("bili_jct") private var biliJct = ""
+    @AppStorage("isFastFowardUsedBefore") private var isFastFowardUsedBefore = false
+    @Namespace private var coverScaleNamespace
+    @State private var currentPlaybackTime = globalAudioPlayer.currentTime().seconds
+    @State private var currentItemTotalTime = 0.0
+    @State private var currentScrolledId = 0.0
+    @State private var isPlaying = false
+    @State private var isProgressDraging = false
+    @State private var progressDragingNewTime = 0.0
+    @State private var playbackBehavior = PlaybackBehavior.pause
+    @State private var backgroundImageUrl: URL?
+    @State private var videoName = ""
+    @State private var backwardTaps = 0
+    @State private var backwardTapsSnapshot = 0
+    @State private var forwardTaps = 0 //双击屏幕右侧的点击计数器
+    @State private var forwardTapsSnapshop = 0
+    @State private var forwardTimer: Timer?
+    @State private var backwardTimer: Timer?
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                HStack {
+                    Rectangle()
+                        .frame(width: 45)
+                        .opacity(kViewMinimumRenderableOpacity)
+                        .onTapGesture(perform: {
+                            if currentPlaybackTime - 10 > 0 {
+                                forwardTaps = 0
+                                backwardTaps += 1
+                                backwardTapsSnapshot = backwardTaps
+                                if backwardTaps > 1 {
+                                    globalAudioPlayer.seek(to: CMTime(seconds: currentPlaybackTime - 10, preferredTimescale: 60000),
+                                                           toleranceBefore: .zero,
+                                                           toleranceAfter: .zero)
+                                }
+                            }
+                        })
+                    Spacer()
+                    Rectangle()
+                        .frame(width: 45)
+                        .opacity(kViewMinimumRenderableOpacity)
+                        .onTapGesture(perform: {
+                            if currentPlaybackTime + 10 < currentItemTotalTime {
+                                backwardTaps = 0
+                                forwardTaps += 1
+                                forwardTapsSnapshop = forwardTaps
+                                if forwardTaps > 1 {
+                                    globalAudioPlayer.seek(to: CMTime(seconds: currentPlaybackTime + 10, preferredTimescale: 60000),
+                                                           toleranceBefore: .zero,
+                                                           toleranceAfter: .zero)
+                                }
+                            }
+                        })
+                }
+                .ignoresSafeArea(.container)
+                .frame(height: 120)
+                .offset(y: -20)
+                .onChange(of: forwardTaps) {
+                    if forwardTaps != 0 {
+                        forwardTimer?.invalidate()
+                        forwardTimer = Timer.scheduledTimer(withTimeInterval: 0.75, repeats: false) { _ in
+                            if forwardTapsSnapshop == forwardTaps {
+                                forwardTaps = 0
+                            }
+                            forwardTapsSnapshop = forwardTaps
+                        }
+                    }
+                }
+                .onChange(of: backwardTaps) {
+                    if backwardTaps != 0 {
+                        backwardTimer?.invalidate()
+                        backwardTimer = Timer.scheduledTimer(withTimeInterval: 0.75, repeats: false) { _ in
+                            //            if forwardTapsSnapshop == forwardTaps {
+                            //              forwardTaps = 0
+                            //            }
+                            if backwardTapsSnapshot == backwardTaps {
+                                backwardTaps = 0
+                            }
+                            //            forwardTapsSnapshop = forwardTaps
+                            
+                        }
+                    }
+                }
+                Group {
+                    if let backgroundImageUrl {
+                        WebImage(url: backgroundImageUrl, options: [.progressiveLoad, .scaleDownLargeImages])
+                            .placeholder {
+                                RoundedRectangle(cornerRadius: 14)
+                                    .frame(width: 120, height: 80)
+                                    .foregroundColor(Color(hex: 0x3D3D3D))
+                                    .redacted(reason: .placeholder)
+                            }
+                            .resizable()
+                            .cornerRadius(10)
+                            .scaledToFit()
+                            .frame(width: 120, height: 80)
+                            .shadow(color: .black.opacity(0.5), radius: 5, x: 1, y: 2)
+                            .offset(y: -24)
+                    } else {
+                        RoundedRectangle(cornerRadius: 14)
+                            .frame(width: 120, height: 80)
+                            .foregroundColor(Color(hex: 0x3D3D3D))
+                            .redacted(reason: .placeholder)
+                            .offset(y: -24)
+                    }
+                }
+                
+                // Audio Controls
+                VStack {
+                    Spacer()
+                    VStack {
+                        VStack {
+                            ProgressView(value: isProgressDraging ? progressDragingNewTime : currentPlaybackTime, total: currentItemTotalTime)
+                                .progressViewStyle(.linear)
+                                .shadow(radius: isProgressDraging ? 2 : 0)
+                                .gesture(
+                                    DragGesture()
+                                        .onChanged { value in
+                                            isProgressDraging = true
+                                            let newTime = currentPlaybackTime + value.translation.width
+                                            if newTime >= 0 && newTime <= currentItemTotalTime {
+                                                progressDragingNewTime = newTime
+                                            }
+                                        }
+                                        .onEnded { _ in
+                                            globalAudioPlayer.seek(to: CMTime(seconds: progressDragingNewTime, preferredTimescale: 60000),
+                                                                   toleranceBefore: .zero,
+                                                                   toleranceAfter: .zero)
+                                            isProgressDraging = false
+                                        }
+                                )
+                                .frame(height: 20)
+                            HStack {
+                                Text(formattedTime(from: currentPlaybackTime))
+                                    .font(.system(size: 11))
+                                    .opacity(0.6)
+                                Spacer()
+                                Text(formattedTime(from: currentItemTotalTime))
+                                    .font(.system(size: 11))
+                                    .opacity(0.6)
+                            }
+                            .padding(.vertical, -8)
+                        }
+                        .scaleEffect(isProgressDraging ? 1.05 : 1)
+                        .padding(.horizontal, 5)
+                        .animation(.easeOut(duration: 0.2), value: isProgressDraging)
+                        HStack {
+                            Button(action: {
+                                switch playbackBehavior {
+                                case .pause:
+                                    playbackBehavior = .singleLoop
+                                case .singleLoop:
+                                    playbackBehavior = .pause
+                                }
+                                UserDefaults.standard.set(playbackBehavior.rawValue, forKey: "MPPlaybackBehavior")
+                            }, label: {
+                                Group {
+                                    switch playbackBehavior {
+                                    case .pause:
+                                        Image(systemName: "pause.circle")
+                                    case .singleLoop:
+                                        Image(systemName: "repeat.1")
+                                    }
+                                }
+                                .font(.system(size: 20))
+                            })
+                            .buttonStyle(ControlButtonStyle())
+                            .frame(width: 35, height: 35)
+                            Spacer()
+                            Button(action: {
+                                if isPlaying {
+                                    globalAudioPlayer.pause()
+                                } else if globalAudioReachedEnd || (currentItemTotalTime > 1 && currentItemTotalTime - currentPlaybackTime < 0.6) {
+                                    // 播完之后播放器停在末尾，直接 play() 不会动：先回到开头，等 seek 落地再 play
+                                    globalAudioReachedEnd = false
+                                    globalAudioPlayer.seek(to: .zero, toleranceBefore: .zero, toleranceAfter: .zero) { _ in
+                                        globalAudioPlayer.play()
+                                    }
+                                } else {
+                                    globalAudioPlayer.play()
+                                }
+                            }, label: {
+                                Image(systemName: isPlaying ? "pause.fill" : "play.fill")
+                                    .font(.system(size: 26))
+                            })
+                            .buttonStyle(ControlButtonStyle())
+                            .frame(width: 40, height: 40)
+                            Spacer()
+                            VolumeControlView()
+                                .scaleEffect(0.7)
+                                .frame(width: 35, height: 35)
+                        }
+                        .padding(.horizontal, 5)
+                    }
+                    .background {
+                        if #available(watchOS 10, *) {
+                            Color.clear.background(Material.ultraThin)
+                                .opacity(0.8)
+                                .brightness(0.1)
+                                .saturation(2.5)
+                                .frame(width: WKInterfaceDevice.current().screenBounds.width + 100, height: 100)
+                                .blur(radius: 10)
+                                .offset(y: 20)
+                        }
+                    }
+                }
+                .ignoresSafeArea()
+            }
+            .navigationTitle(backwardTaps > 1 ? (Text("快退 \(10*(backwardTaps-1))s")) : (forwardTaps > 1 ? Text("快进 \(10*(forwardTaps-1))s") : Text(videoName)))
+            .modifier(BlurBackground(imageUrl: backgroundImageUrl))
+        }
+        .onAppear {
+            isPlaying = globalAudioPlayer.timeControlStatus == .playing
+            currentItemTotalTime = globalAudioPlayer.currentItem?.duration.seconds ?? 0.0
+            updateMetadata()
+            if !globalAudioReachedEnd,
+               globalAudioPlayer.timeControlStatus != .playing,
+               globalAudioPlayer.currentItem?.status == .readyToPlay {
+                globalAudioPlayer.play()
+            }
+            if currentItemTotalTime.isNaN || currentItemTotalTime <= 0 {
+                refreshAudioDuration(retries: 24)
+            }
+            playbackBehavior = .init(rawValue: UserDefaults.standard.string(forKey: "MPPlaybackBehavior") ?? "pause") ?? .pause
+            resetGlobalAudioLooper()
+            pIsAudioControllerAvailable = true
+            Dynamic.PUICApplication.sharedPUICApplication().setExtendedIdleTime(1600.0, disablesSleepGesture: true, wantsAutorotation: false)
+        }
+        .onDisappear {
+            Dynamic.PUICApplication.sharedPUICApplication().extendedIdleTime = 0.0
+            Dynamic.PUICApplication.sharedPUICApplication().disablesSleepGesture = false
+        }
+        .onChange(of: scenePhase) {
+            if scenePhase == .active {
+                try? AVAudioSession.sharedInstance().setActive(true)
+            } else if scenePhase == .background, !isWatchBackgroundAudioEnabled() {
+                // 与视频一致：开关开着时后台直接续播；关着时后台会暂停，保留会话与「播放中」登记，方便从系统播放中手动继续
+                setForAudioPlaying()
+            }
+        }
+        .onReceive(globalAudioPlayer.publisher(for: \.timeControlStatus)) { status in
+            isPlaying = status == .playing
+            if status != .waitingToPlayAtSpecifiedRate {
+                currentItemTotalTime = globalAudioPlayer.currentItem?.duration.seconds ?? 0.0
+            }
+        }
+        .onReceive(globalAudioPlayer.publisher(for: \.currentItem)) { item in
+            if let item {
+                currentItemTotalTime = item.duration.seconds
+                updateMetadata()
+            }
+        }
+        .onReceive(globalAudioPlayer.periodicTimePublisher()) { time in
+            // Code in this closure runs at nearly each frame, optimizing for speed is important.
+            if time.seconds - currentPlaybackTime >= 0.3 || time.seconds < currentPlaybackTime {
+                if time.seconds < currentPlaybackTime - 0.5 {
+                    // 往回拖了进度，播完的标记作废
+                    globalAudioReachedEnd = false
+                }
+                currentPlaybackTime = time.seconds
+            }
+            // 兜底：有些流不发播放结束通知，时间走到末尾且已经停下也按「播完」处理
+            if currentItemTotalTime > 1,
+               globalAudioPlayer.timeControlStatus != .playing,
+               time.seconds >= currentItemTotalTime - 0.25 {
+                handleAudioPlaybackFinished()
+            }
+        }
+    }
+    
+    /// 本地缓存文件要等 AVPlayerItem 就绪后才有时长，短暂轮询把它补上（避免永远 00:00）
+    func refreshAudioDuration(retries: Int) {
+        guard retries > 0 else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+            guard let item = globalAudioPlayer.currentItem else { return }
+            if item.status == .failed {
+                tipWithText("音频加载失败", symbol: "xmark.circle.fill")
+                return
+            }
+            let seconds = item.duration.seconds
+            if seconds.isFinite, seconds > 0 {
+                currentItemTotalTime = seconds
+                updateMetadata()
+                if globalAudioPlayer.timeControlStatus != .playing, item.status == .readyToPlay {
+                    globalAudioPlayer.play()
+                }
+            } else {
+                refreshAudioDuration(retries: retries - 1)
+            }
+        }
+    }
+    
+    func updateMetadata() {
+        if backgroundImageUrl == nil, let cover = globalAudioCoverUrl {
+            backgroundImageUrl = cover
+        }
+        if !nowPlayingVideoId.isEmpty {
+            let headers: HTTPHeaders = [
+                "cookie": "SESSDATA=\(sessdata); buvid3=\(globalBuvid3); buvid4=\(globalBuvid4)",
+                "User-Agent": "Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            ]
+            requestJSON("https://api.bilibili.com/x/web-interface/view?bvid=\(nowPlayingVideoId)", headers: headers) { respJson, isSuccess in
+                if isSuccess {
+                    backgroundImageUrl = URL(string: respJson["data"]["pic"].string ?? "")
+                    videoName = respJson["data"]["title"].string ?? "[加载失败]"
+                }
+            }
+        }
+    }
+    
+    struct ControlButtonStyle: ButtonStyle {
+        func makeBody(configuration: Configuration) -> some View {
+            ZStack {
+                Circle()
+                    .fill(Color.gray)
+                    .scaleEffect(configuration.isPressed ? 0.9 : 1)
+                    .opacity(configuration.isPressed ? 0.4 : kViewMinimumRenderableOpacity)
+                configuration.label
+                    .scaleEffect(configuration.isPressed ? 0.9 : 1)
+            }
+        }
+    }
+}
+
+struct AudioVisualizerView: View {
+    @State private var drawingHeight = true
+    @State private var isAudioPlaying = globalAudioPlayer.timeControlStatus == .playing
+    var animation: Animation {
+        return .linear(duration: 0.5).repeatForever()
+    }
+    var body: some View {
+        Group {
+            if isAudioPlaying {
+                HStack {
+                    bar(low: 0.4)
+                        .animation(animation.speed(1.8), value: drawingHeight)
+                    bar(low: 0.3)
+                        .animation(animation.speed(2.4), value: drawingHeight)
+                    bar(low: 0.5)
+                        .animation(animation.speed(2.0), value: drawingHeight)
+                    bar(low: 0.3)
+                        .animation(animation.speed(3.0), value: drawingHeight)
+                    bar(low: 0.5)
+                        .animation(animation.speed(2.0), value: drawingHeight)
+                }
+                .frame(width: 22)
+                .onAppear {
+                    drawingHeight.toggle()
+                }
+            } else {
+                HStack {
+                    bar(low: 0.2, high: 0.2)
+                    bar(low: 0.2, high: 0.2)
+                    bar(low: 0.2, high: 0.2)
+                    bar(low: 0.2, high: 0.2)
+                    bar(low: 0.2, high: 0.2)
+                }
+                .frame(width: 22)
+            }
+        }
+        .onReceive(globalAudioPlayer.publisher(for: \.timeControlStatus)) { status in
+            isAudioPlaying = status == .playing
+        }
+    }
+    
+    func bar(low: CGFloat = 0.0, high: CGFloat = 1.0) -> some View {
+        RoundedRectangle(cornerRadius: 3)
+            .fill(Color.white)
+            .frame(height: (drawingHeight ? high : low) * 18)
+            .frame(height: 18)
+            .padding(.horizontal, -1.5)
+    }
+}
+
+func formattedTime(from seconds: Double) -> String {
+    if seconds.isNaN {
+        return "00:00"
+    }
+    let minutes = Int(seconds) / 60
+    let remainingSeconds = Int(seconds) % 60
+    return String(format: "%02d:%02d", minutes, remainingSeconds)
+}
+private func isWatchBackgroundAudioEnabled() -> Bool {
+    // 跟随设置里的「允许后台播放」开关（没存过值时默认开启）
+    if UserDefaults.standard.object(forKey: "ExternalSound") == nil { return true }
+    return UserDefaults.standard.bool(forKey: "ExternalSound")
+}
+func setForAudioPlaying() {
+    do {
+        try AVAudioSession.sharedInstance().setCategory(
+            AVAudioSession.Category.playback,
+            mode: .default,
+            policy: isWatchBackgroundAudioEnabled() ? .longFormAudio : .default
+        )
+        AVAudioSession.sharedInstance().activate { _, _ in }
+    } catch {
+        print(error)
+    }
+    let nowPlayingInfoCenter = MPNowPlayingInfoCenter.default()
+    var nowPlayingInfo = nowPlayingInfoCenter.nowPlayingInfo ?? [String: Any]()
+    let title = String(localized: "咔哩喵哩 - 音频播放")
+    nowPlayingInfo[MPMediaItemPropertyTitle] = title
+    nowPlayingInfoCenter.nowPlayingInfo = nowPlayingInfo
+}
+func playAudio(url: String, id: String = "", coverUrl: String? = nil, presentController: Bool = true) {
+    nowPlayingVideoId = id
+    // 封面先用调用方给的真实封面（离线缓存就是下载时记下的 Pic），网络回来后再覆盖
+    if let coverUrl, !coverUrl.isEmpty {
+        globalAudioCoverUrl = URL(string: coverUrl)
+    } else {
+        globalAudioCoverUrl = nil
+    }
+    // 本地缓存文件 / 网络直链分开处理
+    var localPath: String?
+    if url.hasPrefix("file://") {
+        localPath = URL(string: url)?.path ?? String(url.dropFirst("file://".count))
+    } else if url.hasPrefix("/") {
+        localPath = url
+    } else if url.contains("%DownloadedContent@=") {
+        localPath = url.replacingOccurrences(of: "%DownloadedContent@=",
+                                             with: "\(NSHomeDirectory())/Documents/DownloadedAudios/")
+    }
+    let audioItem: AVPlayerItem
+    if let localPath {
+        guard FileManager.default.fileExists(atPath: localPath) else {
+            tipWithText("缓存文件不存在", symbol: "xmark.circle.fill")
+            return
+        }
+        // 本地文件：直接用文件 URL，别带 HTTP 头，否则 AVFoundation 会按网络资源去加载而失败
+        audioItem = AVPlayerItem(asset: AVURLAsset(url: URL(fileURLWithPath: localPath)))
+    } else if let remoteUrl = URL(string: url) {
+        audioItem = AVPlayerItem(
+            asset: AVURLAsset(url: remoteUrl, options: ["AVURLAssetHTTPHeaderFieldsKey": ["User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15", "Referer": "https://www.bilibili.com"]])
+        )
+    } else {
+        tipWithText("音频地址无效", symbol: "xmark.circle.fill")
+        return
+    }
+    setForAudioPlaying()
+    globalAudioPlayer.replaceCurrentItem(with: audioItem)
+    globalAudioReachedEnd = false
+    resetGlobalAudioLooper()
+    if presentController {
+        pShouldPresentAudioController = true
+    }
+    globalAudioPlayer.play()
+    // 手表上偶发「页面已经弹出但没开播」，稍后补一次
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+        if globalAudioPlayer.currentItem === audioItem,
+           globalAudioPlayer.timeControlStatus != .playing,
+           audioItem.status != .failed {
+            globalAudioPlayer.play()
+        }
+    }
+}
+func resetGlobalAudioLooper() {
+    if let currentLooper = globalAudioLooper {
+        NotificationCenter.default.removeObserver(currentLooper)
+        globalAudioLooper = nil
+    }
+    // 不绑定具体 item：换片或重进后照样收得到结束通知，用 item 身份判断是不是当前这条
+    globalAudioLooper = NotificationCenter.default.addObserver(
+        forName: AVPlayerItem.didPlayToEndTimeNotification,
+        object: nil,
+        queue: .main) { note in
+            guard let endedItem = note.object as? AVPlayerItem,
+                  endedItem === globalAudioPlayer.currentItem else { return }
+            handleAudioPlaybackFinished()
+        }
+}
+
+/// 音频播完的统一收尾：循环模式回到开头接着放，暂停模式停在末尾等用户点播放
+func handleAudioPlaybackFinished() {
+    guard !globalAudioReachedEnd else { return }
+    globalAudioReachedEnd = true
+    let playbackBehavior = PlaybackBehavior(rawValue: UserDefaults.standard.string(forKey: "MPPlaybackBehavior") ?? "pause") ?? .pause
+    if playbackBehavior == .singleLoop {
+        // 播完时播放器停在末尾，紧接着 play() 会被丢掉，必须等 seek 完成再播
+        globalAudioPlayer.seek(to: .zero, toleranceBefore: .zero, toleranceAfter: .zero) { _ in
+            globalAudioReachedEnd = false
+            // 缓一拍再播：万一这条流已经放不动，避免在几毫秒里疯狂 seek/play 循环
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+                globalAudioPlayer.play()
+            }
+        }
+    } else {
+        globalAudioPlayer.pause()
+    }
+}
+
+enum PlaybackBehavior: String {
+    case pause
+    case singleLoop
+}
+#endif

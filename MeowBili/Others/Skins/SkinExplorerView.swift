@@ -1,0 +1,73 @@
+//
+//
+//  SkinExplorerView.swift
+//  KariBili
+//
+//  Created by memz233 on 2024/2/10.
+//
+//===----------------------------------------------------------------------===//
+//
+// This source file is part of the KariBili open source project
+//
+//  Copyright (c) 2024 Darock Studio and the KariBili project authors
+// Licensed under GNU General Public License v3
+//
+// See https://darock.top/LICENSE.txt for license information
+//
+//===----------------------------------------------------------------------===//
+
+import SwiftUI
+
+struct SkinExplorerView: View {
+    @AppStorage("UsingSkin") private var usingSkin = ""
+    @State private var skinNames = [String]()
+    var body: some View {
+        List {
+            if skinNames.count != 0 {
+                Section {
+                    Button(action: {
+                        usingSkin = ""
+                    }, label: {
+                        Label("Skin.none", systemImage: usingSkin == "" ? "checkmark" : "")
+                    })
+                }
+                Section {
+                    ForEach(0..<skinNames.count, id: \.self) { i in
+                        Button(action: {
+                            usingSkin = skinNames[i]
+                        }, label: {
+                            Label(skinNames[i], systemImage: usingSkin == skinNames[i] ? "checkmark" : "")
+                        })
+                    }
+                }
+            } else {
+                Text("Skin.nothing")
+            }
+        }
+        .navigationTitle("Skin")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                NavigationLink(destination: { SkinChooserView() }, label: {
+                    Image(systemName: "plus")
+                })
+            }
+        }
+        .onAppear {
+            skinNames.removeAll()
+            let files = AppFileManager(path: "skin").GetRoot() ?? [[:]]
+            for file in files {
+                if let isDirectory = file["isDirectory"] {
+                    if isDirectory == "true" {
+                        skinNames.append(file["name"]!)
+                    }
+                }
+            }
+        }
+    }
+}
+
+struct SkinExplorerView_Previews: PreviewProvider {
+    static var previews: some View {
+        SkinExplorerView()
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "karibili-cloudflare-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test.mjs",
+    "sync-admin": "node sync-admin.mjs"
+  }
+}

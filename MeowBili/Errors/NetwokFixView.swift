@@ -1,0 +1,366 @@
+//
+//
+//  NetwokFixView.swift
+//  KariBili
+//
+//  Created by memz233 on 2024/2/10.
+//
+//===----------------------------------------------------------------------===//
+//
+// This source file is part of the KariBili open source project
+//
+//  Copyright (c) 2024 Darock Studio and the KariBili project authors
+// Licensed under GNU General Public License v3
+//
+// See https://darock.top/LICENSE.txt for license information
+//
+//===----------------------------------------------------------------------===//
+
+import SwiftUI
+import DarockUI
+import Alamofire
+import SwiftyJSON
+import Foundation
+import DarockFoundation
+
+struct NetworkFixView: View {
+    @State private var progressTimer: Timer?
+    @State private var troubleshootTimer: Timer?
+    @State private var networkState = 0
+    @State private var kariAPIState = 0
+    @State private var bilibiliAPIState = 0
+    @State private var isTroubleshooting = false
+    // 0 尚未检查
+    // 1 正在检查
+    // 2 不可用
+    // 3 可用
+    // 4 无效返回
+    var lightColors: [Color] = [.secondary, .orange, .red, .green, .red]
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    if !isTroubleshooting {
+                        if networkState == 3 && kariAPIState == 3 && bilibiliAPIState == 3 {
+                            HStack {
+                                Image(systemName: "checkmark")
+                                    .foregroundColor(.green)
+                                Text("Troubleshoot.fine")
+                                    .bold()
+                            }
+                            NavigationLink(destination: { FeedbackView() }, label: {
+                                VStack(alignment: .leading) {
+                                    Text("Troubleshoot.fine.weird")
+                                    Text("Troubleshoot.feedback")
+                                        .font(.system(size: 13))
+                                        .foregroundColor(.gray)
+                                }
+                            })
+                        } else {
+                            Text("Troubleshoot.problems-found")
+                                .bold()
+                            if networkState == 2 {
+                                NavigationLink(destination: { NetworkProblemDetailsView() }, label: {
+                                    Text("Troubleshoot.problems.internet")
+                                })
+                            }
+                            if kariAPIState == 2 || kariAPIState == 4 {
+                                NavigationLink(destination: { KariAPIProblemDetailsView() }, label: {
+                                    Text(kariAPIState == 2 ? "Troubleshoot.problems.karibili-api.unavailable" : "Troubleshoot.problems.karibili-api.invalid-return")
+                                })
+                            }
+                            if bilibiliAPIState == 2 {
+                                NavigationLink(destination: { BilibiliAPIProblemDetailsView() }, label: {
+                                    Text("Troubleshoot.problems.bilibili-api.unavailable")
+                                })
+                            }
+                        }
+                    } else {
+                        HStack {
+                            ProgressView()
+                            Text("Troubleshoot.troubleshooting")
+                                .bold()
+                        }
+                    }
+                } footer: {
+                    if !(networkState == 3 && kariAPIState == 3 && bilibiliAPIState == 3) {
+                        Text("Troubleshoot.problem.tips") //轻点问题以查看详细信息
+                    }
+                }
+                Section("Troubleshoot.connection-states") {
+                    HStack {
+                        Circle()
+                            .frame(width: 10)
+                            .foregroundStyle(lightColors[networkState])
+                            .padding(.trailing, 7)
+                        if networkState == 0 {
+                            Text("Troubleshoot.internet")
+                        } else if networkState == 1 {
+                            HStack {
+                                ProgressView()
+                                Text("Troubleshoot.internet.checking")
+                            }
+                        } else if networkState == 2 {
+                            Text("Troubleshoot.internet.offline")
+                        } else if networkState == 3 {
+                            Text("Troubleshoot.internet.online")
+                        }
+                        Spacer()
+                    }
+                    .padding()
+                    HStack {
+                        Circle()
+                            .frame(width: 10)
+                            .foregroundStyle(lightColors[kariAPIState])
+                            .padding(.trailing, 7)
+                        if kariAPIState == 0 {
+                            Text("Troubleshoot.karibili-api")
+                                .foregroundStyle(networkState != 3 ? Color.secondary : .primary)
+                        } else if kariAPIState == 1 {
+                            HStack {
+                                ProgressView()
+                                Text("Troubleshoot.karibili-api.checking")
+                            }
+                        } else if kariAPIState == 2 {
+                            Text("Troubleshoot.karibili-api.unavailable")
+                        } else if kariAPIState == 3 {
+                            Text("Troubleshoot.karibili-api.available")
+                        } else if kariAPIState == 4 {
+                            Text("Troubleshoot.karibili-api.invalid-return")
+                        }
+                        Spacer()
+                    }
+                    .disabled(networkState != 3)
+                    .padding()
+                    HStack {
+                        Circle()
+                            .frame(width: 10)
+                            .foregroundStyle(lightColors[bilibiliAPIState])
+                            .padding(.trailing, 7)
+                        if bilibiliAPIState == 0 {
+                            Text("Troubleshoot.bilibili-api")
+                                .foregroundStyle(networkState != 3 ? Color.secondary : .primary)
+                        } else if bilibiliAPIState == 1 {
+                            HStack {
+                                ProgressView()
+                                Text("Troubleshoot.bilibili-api.checking")
+                            }
+                        } else if bilibiliAPIState == 2 {
+                            Text("Troubleshoot.bilibili-api.unavailable")
+                        } else if bilibiliAPIState == 3 {
+                            Text("Troubleshoot.bilibili-api.available")
+                        }
+                        Spacer()
+                    }
+                    .disabled(networkState != 3)
+                    .padding()
+                    Button(action: {
+                        startTroubleshoot(delay: 3)
+                    }, label: {
+                        Text(isTroubleshooting ? "Troubleshoot.troubleshooting" : "Troubleshoot.re-troubleshoot")
+                    })
+                    .disabled(isTroubleshooting)
+                }
+            }
+        }
+        .onAppear {
+            startTroubleshoot(delay: 5)
+        }
+        .onDisappear {
+            progressTimer?.invalidate()
+            troubleshootTimer?.invalidate()
+        }
+    }
+
+    private func startTroubleshoot(delay: TimeInterval) {
+        troubleshootTimer?.invalidate()
+        isTroubleshooting = true
+        networkState = 0
+        kariAPIState = 0
+        bilibiliAPIState = 0
+        troubleshootTimer = Timer.scheduledTimer(withTimeInterval: delay, repeats: false) { timer in
+            timer.invalidate()
+            networkState = 1
+            requestString("https://baidu.com") { _, isSuccess in
+                if isSuccess {
+                    networkState = 3
+                    kariAPIState = 1
+                    bilibiliAPIState = 1
+                    kariRequestAPI("/") { respStr, isSuccess in
+                        if isSuccess {
+                            kariAPIState = respStr.apiFixed() == "OK" ? 3 : 4
+                        } else {
+                            kariAPIState = 2
+                        }
+                        finishTroubleshootIfReady()
+                    }
+                    requestString("https://api.bilibili.com/") { _, isSuccess in
+                        bilibiliAPIState = isSuccess ? 3 : 2
+                        finishTroubleshootIfReady()
+                    }
+                } else {
+                    networkState = 2
+                    isTroubleshooting = false
+                }
+            }
+        }
+    }
+
+    private func finishTroubleshootIfReady() {
+        if networkState != 1 && kariAPIState != 1 && bilibiliAPIState != 1 {
+            isTroubleshooting = false
+        }
+    }
+}
+
+struct NetworkProblemDetailsView: View {
+    var body: some View {
+        List {
+            Section {
+                Text("Troubleshoot.problem.internet")
+                    .bold()
+            }
+            Section("Troubleshoot.problem.meaning") {
+                Text("Troubleshoot.problem.internet.meaning")
+            }
+            Section("Troubleshoot.problem.solution") {
+                Text("Troubleshoot.problem.internet.solution1")
+                Text("Troubleshoot.problem.internet.solution2")
+            }
+            Section("Troubleshoot.problem.plan-b") {
+                Text("Troubleshoot.problem.internet.plan-b")
+            }
+        }
+    }
+}
+
+struct KariAPIProblemDetailsView: View {
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    Text("Troubleshoot.problem.karibili-api")
+                        .bold()
+                }
+                Section("Troubleshoot.problem.meaning") {
+                    Text("Troubleshoot.problem.karibili-api.meaning")
+                }
+                Section("Troubleshoot.problem.solution") {
+                    Text("Troubleshoot.problem.karibili-api.solution")
+                }
+            }
+        }
+    }
+}
+
+struct BilibiliAPIProblemDetailsView: View {
+    var body: some View {
+        List {
+            Section {
+                Text("Troubleshoot.problem.bilibili-api")
+                    .bold()
+            }
+            Section("Troubleshoot.problem.meaning") {
+                Text("Troubleshoot.problem.bilibili-api.meaning")
+            }
+            Section("Troubleshoot.problem.solution") {
+                Text("Troubleshoot.problem.bilibili-api.solution")
+            }
+        }
+    }
+}
+
+/* struct UserNetworkGuide: View {
+    var body: some View {
+        List {
+            Section {
+                Text("网络说明")
+            }
+            Section {
+                Text("您应当确认：")
+                    .bold()
+                Text("Watch 的状态栏（控制中心上方）显示为\(Image(systemName: "wifi"))而不是\(Image(systemName: "iphone"))")
+            }
+            Section {
+                Text("怎么做？")
+                Text("关闭 iPhone 的 Wi-Fi 以及蓝牙")
+                    .bold()
+            }
+        }
+    }
+} */
+
+let errorCodeTextDic = [
+    -1: "应用程序不存在或已被封禁",
+    -2: "Access Key 错误",
+    -3: "API 校验密匙错误",
+    -4: "调用方对该 Method 没有权限",
+    -101: "账号未登录",
+    -102: "账号被封停",
+    -103: "积分不足",
+    -104: "硬币不足",
+    -105: "验证码错误",
+    -106: "账号非正式会员或在适应期",
+    -107: "应用不存在或者被封禁",
+    -108: "未绑定手机",
+    -110: "未绑定手机",
+    -111: "csrf 校验失败",
+    -112: "系统升级中",
+    -113: "账号尚未实名认证",
+    -114: "请先绑定手机",
+    -115: "请先完成实名认证",
+    -304: "木有改动",
+    -307: "撞车跳转",
+    -400: "请求错误",
+    -401: "未认证 / 非法请求",
+    -403: "访问权限不足",
+    -404: "啥都木有",
+    -405: "不支持该方法",
+    -409: "冲突",
+    -412: "请求被拦截",
+    -500: "服务器错误",
+    -503: "过载保护,服务暂不可用",
+    -504: "服务调用超时",
+    -509: "超出限制",
+    -616: "上传文件不存在",
+    -617: "上传文件太大",
+    -625: "登录失败次数太多",
+    -626: "用户不存在",
+    -628: "密码太弱",
+    -629: "用户名或密码错误",
+    -632: "操作对象数量限制",
+    -643: "被锁定",
+    -650: "用户等级太低",
+    -652: "重复的用户",
+    -658: "Token 过期",
+    -662: "密码时间戳过期",
+    -688: "地理区域限制",
+    -689: "版权限制",
+    -701: "扣节操失败",
+    -799: "请求过于频繁，请稍后再试",
+    -8888: "对不起，服务器开小差了~"
+]
+
+public func CheckBApiError(from input: JSON, noTip: Bool = false) -> Bool {
+    let code = input["code"].int ?? 0
+    if code == 0 {
+        if input["data"]["v_voucher"].string != nil {
+            if !noTip {
+                tipWithText("请稍后重试", symbol: "xmark.circle.fill")
+            }
+            return false
+        }
+        return true
+    }
+    let msg = errorCodeTextDic[code] ?? (input["message"].string ?? "")
+    if !noTip {
+        tipWithText(msg, symbol: "xmark.circle.fill")
+    }
+    return false
+}
+
+struct NetworkFixView_Previews: PreviewProvider {
+    static var previews: some View {
+        NetworkFixView()
+    }
+}
