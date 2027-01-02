@@ -83,7 +83,7 @@
 		8C81D2B22BCBA58000EC58F4 /* FansListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C81D2B02BCBA57F00EC58F4 /* FansListView.swift */; };
 		8C82F7932BB6EAB0009AEFD2 /* SemanticVersion.drkdatas in Resources */ = {isa = PBXBuildFile; fileRef = 8C82F7922BB6EAB0009AEFD2 /* SemanticVersion.drkdatas */; };
 		8C82F7942BB6EAB0009AEFD2 /* SemanticVersion.drkdatas in Resources */ = {isa = PBXBuildFile; fileRef = 8C82F7922BB6EAB0009AEFD2 /* SemanticVersion.drkdatas */; };
-		8C8578A72C5A18AA00AF93D1 /* MeowBiliTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C8578A52C5A18AA00AF93D1 /* MeowBiliTests.swift */; };
+		8C8578A72C5A18AA00AF93D1 /* KariBiliTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C8578A52C5A18AA00AF93D1 /* KariBiliTests.swift */; };
 		8C9776082BCECBC3006EDB58 /* Audio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9776072BCECBC3006EDB58 /* Audio.swift */; };
 		8C9776092BCECBC3006EDB58 /* Audio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9776072BCECBC3006EDB58 /* Audio.swift */; };
 		C10323010000000000000002 /* VideoPlaybackURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10323010000000000000001 /* VideoPlaybackURL.swift */; };
@@ -230,7 +230,7 @@
 		8CC3D55D2B7CC936005636DC /* OCCodeExt.m in Sources */ = {isa = PBXBuildFile; fileRef = 8CC3D55C2B7CC936005636DC /* OCCodeExt.m */; };
 		8CC3D5632B7CCE57005636DC /* ScreenshotableView in Frameworks */ = {isa = PBXBuildFile; platformFilters = (ios, maccatalyst, ); productRef = 8CC3D5622B7CCE57005636DC /* ScreenshotableView */; settings = {ATTRIBUTES = (Required, ); }; };
 		8CC3D5652B7CCF3C005636DC /* SelfQrCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CC3D5642B7CCF3C005636DC /* SelfQrCardView.swift */; };
-		8CC5B7432B8749BC00BAD89E /* MeowBiliUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CC5B7422B8749BC00BAD89E /* MeowBiliUITests.swift */; };
+		8CC5B7432B8749BC00BAD89E /* KariBiliUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CC5B7422B8749BC00BAD89E /* KariBiliUITests.swift */; };
 		8CD3D0402C8C715300E9C37C /* MarqueeText in Frameworks */ = {isa = PBXBuildFile; productRef = 8CD3D03F2C8C715300E9C37C /* MarqueeText */; };
 		8CD3D0422C8C715B00E9C37C /* MarqueeText in Frameworks */ = {isa = PBXBuildFile; productRef = 8CD3D0412C8C715B00E9C37C /* MarqueeText */; };
 		8CD6D8503041C17D00DE7200 /* FunderList.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8CD6D84F3041C17600DE7200 /* FunderList.txt */; };
@@ -241,8 +241,8 @@
 		8CF148982CC40AAB00C13711 /* ResponseModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CF148942CC4040E00C13711 /* ResponseModels.swift */; };
 		B2B8137F2CC3D0ED00C69D17 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2B8137E2CC3D0ED00C69D17 /* WidgetKit.framework */; };
 		B2B813812CC3D0ED00C69D17 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2B813802CC3D0ED00C69D17 /* SwiftUI.framework */; };
-		B2B813842CC3D0ED00C69D17 /* MeowWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2B813832CC3D0ED00C69D17 /* MeowWidgetBundle.swift */; };
-		B2B813882CC3D0ED00C69D17 /* MeowWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2B813872CC3D0ED00C69D17 /* MeowWidget.swift */; };
+		B2B813842CC3D0ED00C69D17 /* KariWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2B813832CC3D0ED00C69D17 /* KariWidgetBundle.swift */; };
+		B2B813882CC3D0ED00C69D17 /* KariWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2B813872CC3D0ED00C69D17 /* KariWidget.swift */; };
 		B2B8138C2CC3D0F300C69D17 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B2B8138B2CC3D0F300C69D17 /* Assets.xcassets */; };
 		B2B813902CC3D0F300C69D17 /* KariWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B2B8137D2CC3D0ED00C69D17 /* KariWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		B2B813972CC3D22800C69D17 /* BiliBiliAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2B813962CC3D22800C69D17 /* BiliBiliAPIService.swift */; };
@@ -257,14 +257,14 @@
 			containerPortal = B44689C42B4FC15A002CCEB2 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 8CA7CBBF2B77AC4A008E587F;
-			remoteInfo = MeowBili;
+			remoteInfo = KariBili;
 		};
 		8C2DFCB92C4E6B2C003AEC67 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = B44689C42B4FC15A002CCEB2 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 8CA7CBBF2B77AC4A008E587F;
-			remoteInfo = MeowBili;
+			remoteInfo = KariBili;
 		};
 		8C617F542B92334B000A3687 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -278,42 +278,42 @@
 			containerPortal = B44689C42B4FC15A002CCEB2 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 8CA7CBBF2B77AC4A008E587F;
-			remoteInfo = MeowBili;
+			remoteInfo = KariBili;
 		};
 		8C72EA4F2D7D76F90091F17F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = B44689C42B4FC15A002CCEB2 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 8CA7CBBF2B77AC4A008E587F;
-			remoteInfo = MeowBili;
+			remoteInfo = KariBili;
 		};
 		8C82F8252BB709F3009AEFD2 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = B44689C42B4FC15A002CCEB2 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 8CA7CBBF2B77AC4A008E587F;
-			remoteInfo = MeowBili;
+			remoteInfo = KariBili;
 		};
 		8CA7CBD12B77AC4C008E587F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = B44689C42B4FC15A002CCEB2 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 8CA7CBCE2B77AC4C008E587F;
-			remoteInfo = "MeowBili Watch App";
+			remoteInfo = "KariBili Watch App";
 		};
 		8CC5B7462B8749BC00BAD89E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = B44689C42B4FC15A002CCEB2 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 8CA7CBBF2B77AC4A008E587F;
-			remoteInfo = MeowBili;
+			remoteInfo = KariBili;
 		};
 		B2B8138E2CC3D0F300C69D17 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = B44689C42B4FC15A002CCEB2 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = B2B8137C2CC3D0ED00C69D17;
-			remoteInfo = MeowWidgetExtension;
+			remoteInfo = KariWidgetExtension;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -346,9 +346,9 @@
 /* Begin PBXFileReference section */
 		03B2F80E2C45AED7007EB850 /* PhoneFormatterExt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneFormatterExt.swift; sourceTree = "<group>"; };
 		03B5D24A2C4691E700BF8322 /* SwitchAccountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitchAccountView.swift; sourceTree = "<group>"; };
-		8C0557E02B7A0480009D9CD0 /* MeowBili.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MeowBili.entitlements; sourceTree = "<group>"; };
+		8C0557E02B7A0480009D9CD0 /* KariBili.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KariBili.entitlements; sourceTree = "<group>"; };
 		8C2DFCAE2C4AA15C003AEC67 /* NewFeaturesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewFeaturesView.swift; sourceTree = "<group>"; };
-		8C2DFCB52C4E6B2B003AEC67 /* MeowBiliTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MeowBiliTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8C2DFCB52C4E6B2B003AEC67 /* KariBiliTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KariBiliTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		8C2E9FDF304DC7E5001E56EA /* ColorThief.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorThief.swift; sourceTree = "<group>"; };
 		8C3C52F52CBAE79200622CE4 /* SeasonArchiveListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeasonArchiveListView.swift; sourceTree = "<group>"; };
 		8C617F3E2B92334B000A3687 /* SafariExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SafariExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -365,119 +365,6 @@
 		8C72E32A2B6605B80087486E /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		8C81D2B02BCBA57F00EC58F4 /* FansListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FansListView.swift; sourceTree = "<group>"; };
 		8C82F7922BB6EAB0009AEFD2 /* SemanticVersion.drkdatas */ = {isa = PBXFileReference; lastKnownFileType = text; path = SemanticVersion.drkdatas; sourceTree = "<group>"; };
-		8C82F8272BB70AA7009AEFD2 /* company-export.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = "company-export.yml"; sourceTree = "<group>"; };
-		8C82F8282BB70AA7009AEFD2 /* ios.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = ios.yml; sourceTree = "<group>"; };
-		8C82F8292BB70AA7009AEFD2 /* ssh-debug.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = "ssh-debug.yml"; sourceTree = "<group>"; };
-		8C82F82A2BB70AA7009AEFD2 /* status-check.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = "status-check.yml"; sourceTree = "<group>"; };
-		8C82F82B2BB70AA7009AEFD2 /* statuscheck-runner.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = "statuscheck-runner.yml"; sourceTree = "<group>"; };
-		8C82F82E2BB70AA7009AEFD2 /* CODE_OF_CONDUCT.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CODE_OF_CONDUCT.md; sourceTree = "<group>"; };
-		8C8578A52C5A18AA00AF93D1 /* MeowBiliTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeowBiliTests.swift; sourceTree = "<group>"; };
-		8C9776072BCECBC3006EDB58 /* Audio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Audio.swift; sourceTree = "<group>"; };
-		C10323010000000000000001 /* VideoPlaybackURL.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPlaybackURL.swift; sourceTree = "<group>"; };
-		C10323010000000000000004 /* VideoPlaybackURLTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPlaybackURLTests.swift; sourceTree = "<group>"; };
-		8C9BD5F42D24FFE0009C8CE7 /* RankingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RankingsView.swift; sourceTree = "<group>"; };
-		8CA370D92B82724400CE0E9E /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		8CA388A02B78B5D800F5F91F /* BiliFont.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = BiliFont.ttf; sourceTree = "<group>"; };
-		8CA7CBC02B77AC4A008E587F /* KariBili.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KariBili.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		8CA7CBC22B77AC4A008E587F /* KariBiliApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KariBiliApp.swift; sourceTree = "<group>"; };
-		8CA7CBC42B77AC4A008E587F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		8CA7CBC62B77AC4C008E587F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		8CA7CBC92B77AC4C008E587F /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		8CA7CBCF2B77AC4C008E587F /* 咔哩喵哩.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "咔哩喵哩.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		8CA7CC632B77AD5B008E587F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		8CA7CC692B77AE62008E587F /* Bangumi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bangumi.swift; sourceTree = "<group>"; };
-		8CA7CC6B2B77AE80008E587F /* DownloadObj.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadObj.swift; sourceTree = "<group>"; };
-		8CA7CC6E2B77AEB4008E587F /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
-		8CA7CC702B77AEE4008E587F /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
-		8CA7CC752B77AF4B008E587F /* MeowBili-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MeowBili-Bridging-Header.h"; sourceTree = "<group>"; };
-		8CA7CC7A2B77AF93008E587F /* NetwokFixView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetwokFixView.swift; sourceTree = "<group>"; };
-		8CA7CC7C2B77AFAC008E587F /* SignalErrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalErrorView.swift; sourceTree = "<group>"; };
-		8CA7CC7E2B77AFC5008E587F /* MemoryWarningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryWarningView.swift; sourceTree = "<group>"; };
-		8CA7CC802B77AFDE008E587F /* FeedbackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackView.swift; sourceTree = "<group>"; };
-		8CA7CC822B77AFF2008E587F /* ErrorGetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorGetView.swift; sourceTree = "<group>"; };
-		8CA7CC852B77B015008E587F /* CodeExt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeExt.swift; sourceTree = "<group>"; };
-		8CA7CC872B77B039008E587F /* UIExt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIExt.swift; sourceTree = "<group>"; };
-		8CA7CC892B77B061008E587F /* AppFileManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppFileManager.swift; sourceTree = "<group>"; };
-		8CA7CC8D2B77B094008E587F /* AVExtension.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AVExtension.m; sourceTree = "<group>"; };
-		8CA7CC8F2B77B0AE008E587F /* AVExtension.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AVExtension.h; sourceTree = "<group>"; };
-		8CA7CC902B77B0C1008E587F /* CodingTime.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CodingTime.h; sourceTree = "<group>"; };
-		8CA7CC912B77B0D4008E587F /* CodingTime.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CodingTime.m; sourceTree = "<group>"; };
-		8CA7CC942B77B0FB008E587F /* SkinChooserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkinChooserView.swift; sourceTree = "<group>"; };
-		8CA7CC962B77B115008E587F /* SkinExplorerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkinExplorerView.swift; sourceTree = "<group>"; };
-		8CA7CC982B77B127008E587F /* SkinDownloadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkinDownloadView.swift; sourceTree = "<group>"; };
-		8CA7CC9C2B77B150008E587F /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
-		8CA7CC9E2B77B166008E587F /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		8CA7CCA02B77B2DC008E587F /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
-		8CA7CCA22B77B2F2008E587F /* NoticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoticeView.swift; sourceTree = "<group>"; };
-		8CA7CCA52B77B314008E587F /* CommentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentsView.swift; sourceTree = "<group>"; };
-		8CA7CCA92B77B340008E587F /* bMessageSendView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = bMessageSendView.swift; sourceTree = "<group>"; };
-		8CA7CCAB2B77B354008E587F /* DownloadsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadsView.swift; sourceTree = "<group>"; };
-		8CA7CCAD2B77B36E008E587F /* PersonAccountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonAccountView.swift; sourceTree = "<group>"; };
-		8CA7CCAF2B77B383008E587F /* FavoriteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteView.swift; sourceTree = "<group>"; };
-		8CA7CCB12B77B398008E587F /* FollowListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FollowListView.swift; sourceTree = "<group>"; };
-		8CA7CCB32B77B3AC008E587F /* ArticleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArticleView.swift; sourceTree = "<group>"; };
-		8CA7CCB52B77B3BF008E587F /* UserDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDetailView.swift; sourceTree = "<group>"; };
-		8CA7CCB72B77B3D6008E587F /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
-		8CA7CCB92B77B3EA008E587F /* WatchLaterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchLaterView.swift; sourceTree = "<group>"; };
-		8CA7CCBC2B77B40B008E587F /* VideoPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPlayerView.swift; sourceTree = "<group>"; };
-		8CA7CCC02B77B44E008E587F /* VideoDownloadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoDownloadView.swift; sourceTree = "<group>"; };
-		8CA7CCC22B77B45F008E587F /* VideoDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoDetailView.swift; sourceTree = "<group>"; };
-		8CA7CCC42B77B47A008E587F /* AudioPlayerView.swift */ = {isa = PBXFileReference; indentWidth = 4; lastKnownFileType = sourcecode.swift; path = AudioPlayerView.swift; sourceTree = "<group>"; };
-		8CA7CCC72B77B49D008E587F /* ImageViewerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageViewerView.swift; sourceTree = "<group>"; };
-		8CA7CCC92B77B4B2008E587F /* UserDynamicMainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDynamicMainView.swift; sourceTree = "<group>"; };
-		8CA7CCCB2B77B4CA008E587F /* DynamicDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynamicDetailView.swift; sourceTree = "<group>"; };
-		8CA7CCCD2B77B4DF008E587F /* DynamicSendView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynamicSendView.swift; sourceTree = "<group>"; };
-		8CA7CCD02B77B504008E587F /* BangumiDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BangumiDetailView.swift; sourceTree = "<group>"; };
-		8CA7CCD22B77B51A008E587F /* BangumiDownloadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BangumiDownloadView.swift; sourceTree = "<group>"; };
-		8CA7CCD42B77B530008E587F /* BangumiPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BangumiPlayerView.swift; sourceTree = "<group>"; };
-		8CA7CCD72B77B54F008E587F /* LivePlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LivePlayerView.swift; sourceTree = "<group>"; };
-		8CA7CCD92B77B55F008E587F /* LiveDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveDetailView.swift; sourceTree = "<group>"; };
-		8CA7CCDB2B77B571008E587F /* LiveMessagesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveMessagesView.swift; sourceTree = "<group>"; };
-		8CAFCEDD2BC959C900C9A5BF /* ci_post_clone.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = ci_post_clone.sh; sourceTree = "<group>"; };
-		8CB0D0232B88CEC40057EF1C /* ci_post_xcodebuild.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = ci_post_xcodebuild.sh; sourceTree = "<group>"; };
-		8CB0D0242B88D20F0057EF1C /* ci_pre_xcodebuild.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = ci_pre_xcodebuild.sh; sourceTree = "<group>"; };
-		8CB0D0252B88D67D0057EF1C /* CurrentChannel.drkdatac */ = {isa = PBXFileReference; lastKnownFileType = text; path = CurrentChannel.drkdatac; sourceTree = "<group>"; };
-		8CB1769F2BB7E41C00CEC05C /* Alternative.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Alternative.entitlements; sourceTree = "<group>"; };
-		8CB954482D5967590002EF8E /* Watch Alternative.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Watch Alternative.entitlements"; sourceTree = "<group>"; };
-		8CC3D5572B7CA209005636DC /* UserDynamicListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDynamicListView.swift; sourceTree = "<group>"; };
-		8CC3D5592B7CB95D005636DC /* NowPlayingExtension.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NowPlayingExtension.m; sourceTree = "<group>"; };
-		8CC3D55B2B7CB96C005636DC /* NowPlayingExtension.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NowPlayingExtension.h; sourceTree = "<group>"; };
-		8CC3D55C2B7CC936005636DC /* OCCodeExt.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OCCodeExt.m; sourceTree = "<group>"; };
-		8CC3D55E2B7CC941005636DC /* OCCodeExt.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OCCodeExt.h; sourceTree = "<group>"; };
-		8CC3D5642B7CCF3C005636DC /* SelfQrCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelfQrCardView.swift; sourceTree = "<group>"; };
-		8CC3D5662B7CDCE1005636DC /* Intents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Intents.framework; path = System/Library/Frameworks/Intents.framework; sourceTree = SDKROOT; };
-		8CC5B6DC2B873EF600BAD89E /* MeowBili-Mac-App-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "MeowBili-Mac-App-Info.plist"; sourceTree = "<group>"; };
-		8CC5B7402B8749BC00BAD89E /* MeowBiliUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MeowBiliUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		8CC5B7422B8749BC00BAD89E /* MeowBiliUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeowBiliUITests.swift; sourceTree = "<group>"; };
-		8CC5B74B2B8749FC00BAD89E /* MeowBili.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = MeowBili.xctestplan; sourceTree = "<group>"; };
-		8CD6D84F3041C17600DE7200 /* FunderList.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = FunderList.txt; sourceTree = "<group>"; };
-		8CD9463A2B64CD0F005D00D0 /* Bangumi_Detail_Season.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Bangumi_Detail_Season.json; sourceTree = "<group>"; };
-		8CF148922CC403BF00C13711 /* BiliAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiliAPI.swift; sourceTree = "<group>"; };
-		8CF148942CC4040E00C13711 /* ResponseModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResponseModels.swift; sourceTree = "<group>"; };
-		8CFB6B652C650FED007C7BAA /* Watch Debug.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Watch Debug.entitlements"; sourceTree = "<group>"; };
-		8CFB6B662C650FFE007C7BAA /* Watch Release.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Watch Release.entitlements"; sourceTree = "<group>"; };
-		B2B8137D2CC3D0ED00C69D17 /* KariWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KariWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		B2B8137E2CC3D0ED00C69D17 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
-		B2B813802CC3D0ED00C69D17 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
-		B2B813832CC3D0ED00C69D17 /* MeowWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeowWidgetBundle.swift; sourceTree = "<group>"; };
-		B2B813872CC3D0ED00C69D17 /* MeowWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeowWidget.swift; sourceTree = "<group>"; };
-		B2B8138B2CC3D0F300C69D17 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		B2B8138D2CC3D0F300C69D17 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		B2B813962CC3D22800C69D17 /* BiliBiliAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiliBiliAPIService.swift; sourceTree = "<group>"; };
-		B4468A152B4FC24A002CCEB2 /* Dynamic_Feed_All.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = Dynamic_Feed_All.json; sourceTree = "<group>"; };
-		B4468A162B4FC24A002CCEB2 /* Search_With_UP_V2.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = Search_With_UP_V2.json; sourceTree = "<group>"; };
-		B4DAF0DB2B80725800755F0C /* LinkDetectText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkDetectText.swift; sourceTree = "<group>"; };
-		E2B720932B67858E00ABB0A6 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
-/* End PBXFileReference section */
-
-/* Begin PBXFrameworksBuildPhase section */
-		8C2DFCB22C4E6B2B003AEC67 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		8C617F3B2B92334B000A3687 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -575,43 +462,22 @@
 			path = Resources;
 			sourceTree = "<group>";
 		};
-		8C82F82D2BB70AA7009AEFD2 /* workflows */ = {
+		8C8578A62C5A18AA00AF93D1 /* KariBiliTests */ = {
 			isa = PBXGroup;
 			children = (
-				8C82F8272BB70AA7009AEFD2 /* company-export.yml */,
-				8C82F8282BB70AA7009AEFD2 /* ios.yml */,
-				8C82F8292BB70AA7009AEFD2 /* ssh-debug.yml */,
-				8C82F82A2BB70AA7009AEFD2 /* status-check.yml */,
-				8C82F82B2BB70AA7009AEFD2 /* statuscheck-runner.yml */,
-			);
-			path = workflows;
-			sourceTree = "<group>";
-		};
-		8C82F82F2BB70AA7009AEFD2 /* .github */ = {
-			isa = PBXGroup;
-			children = (
-				8C82F82D2BB70AA7009AEFD2 /* workflows */,
-				8C82F82E2BB70AA7009AEFD2 /* CODE_OF_CONDUCT.md */,
-			);
-			path = .github;
-			sourceTree = "<group>";
-		};
-		8C8578A62C5A18AA00AF93D1 /* MeowBiliTests */ = {
-			isa = PBXGroup;
-			children = (
-				8C8578A52C5A18AA00AF93D1 /* MeowBiliTests.swift */,
+				8C8578A52C5A18AA00AF93D1 /* KariBiliTests.swift */,
 				C10323010000000000000004 /* VideoPlaybackURLTests.swift */,
 			);
-			path = MeowBiliTests;
+			path = KariBiliTests;
 			sourceTree = "<group>";
 		};
-		8CA7CBC12B77AC4A008E587F /* MeowBili */ = {
+		8CA7CBC12B77AC4A008E587F /* KariBili */ = {
 			isa = PBXGroup;
 			children = (
 				8CA7CC632B77AD5B008E587F /* Info.plist */,
-				8CC5B6DC2B873EF600BAD89E /* MeowBili-Mac-App-Info.plist */,
-				8CA7CC752B77AF4B008E587F /* MeowBili-Bridging-Header.h */,
-				8CC5B74B2B8749FC00BAD89E /* MeowBili.xctestplan */,
+				8CC5B6DC2B873EF600BAD89E /* KariBili-Mac-App-Info.plist */,
+				8CA7CC752B77AF4B008E587F /* KariBili-Bridging-Header.h */,
+				8CC5B74B2B8749FC00BAD89E /* KariBili.xctestplan */,
 				8CA7CBC22B77AC4A008E587F /* KariBiliApp.swift */,
 				8CF148932CC4040500C13711 /* Backend */,
 				8CA7CC642B77AE33008E587F /* Models */,
@@ -628,7 +494,7 @@
 				8CA7CBC62B77AC4C008E587F /* Assets.xcassets */,
 				8CA7CBC82B77AC4C008E587F /* Preview Content */,
 			);
-			path = MeowBili;
+			path = KariBili;
 			sourceTree = "<group>";
 		};
 		8CA7CBC82B77AC4C008E587F /* Preview Content */ = {
@@ -803,22 +669,12 @@
 			path = Live;
 			sourceTree = "<group>";
 		};
-		8CB0D0222B88CE980057EF1C /* ci_scripts */ = {
+		8CC5B7412B8749BC00BAD89E /* KariBiliUITests */ = {
 			isa = PBXGroup;
 			children = (
-				8CAFCEDD2BC959C900C9A5BF /* ci_post_clone.sh */,
-				8CB0D0232B88CEC40057EF1C /* ci_post_xcodebuild.sh */,
-				8CB0D0242B88D20F0057EF1C /* ci_pre_xcodebuild.sh */,
+				8CC5B7422B8749BC00BAD89E /* KariBiliUITests.swift */,
 			);
-			path = ci_scripts;
-			sourceTree = "<group>";
-		};
-		8CC5B7412B8749BC00BAD89E /* MeowBiliUITests */ = {
-			isa = PBXGroup;
-			children = (
-				8CC5B7422B8749BC00BAD89E /* MeowBiliUITests.swift */,
-			);
-			path = MeowBiliUITests;
+			path = KariBiliUITests;
 			sourceTree = "<group>";
 		};
 		8CF148932CC4040500C13711 /* Backend */ = {
@@ -833,7 +689,7 @@
 		8CFB6B672C6512D1007C7BAA /* Entitlements */ = {
 			isa = PBXGroup;
 			children = (
-				8C0557E02B7A0480009D9CD0 /* MeowBili.entitlements */,
+				8C0557E02B7A0480009D9CD0 /* KariBili.entitlements */,
 				8CB1769F2BB7E41C00CEC05C /* Alternative.entitlements */,
 				8CFB6B652C650FED007C7BAA /* Watch Debug.entitlements */,
 				8CFB6B662C650FFE007C7BAA /* Watch Release.entitlements */,
@@ -842,16 +698,16 @@
 			path = Entitlements;
 			sourceTree = "<group>";
 		};
-		B2B813822CC3D0ED00C69D17 /* MeowWidget */ = {
+		B2B813822CC3D0ED00C69D17 /* KariWidget */ = {
 			isa = PBXGroup;
 			children = (
 				B2B8138D2CC3D0F300C69D17 /* Info.plist */,
-				B2B813832CC3D0ED00C69D17 /* MeowWidgetBundle.swift */,
+				B2B813832CC3D0ED00C69D17 /* KariWidgetBundle.swift */,
 				8C2E9FDF304DC7E5001E56EA /* ColorThief.swift */,
-				B2B813872CC3D0ED00C69D17 /* MeowWidget.swift */,
+				B2B813872CC3D0ED00C69D17 /* KariWidget.swift */,
 				B2B8138B2CC3D0F300C69D17 /* Assets.xcassets */,
 			);
-			path = MeowWidget;
+			path = KariWidget;
 			sourceTree = "<group>";
 		};
 		B2B813952CC3D1D800C69D17 /* SharedCode */ = {
@@ -873,15 +729,12 @@
 				E2B720932B67858E00ABB0A6 /* Localizable.xcstrings */,
 				8C72E32A2B6605B80087486E /* README.md */,
 				8CA388A02B78B5D800F5F91F /* BiliFont.ttf */,
-				8C82F82F2BB70AA7009AEFD2 /* .github */,
-				8CB0D0222B88CE980057EF1C /* ci_scripts */,
-				B4468A142B4FC24A002CCEB2 /* JSONReturnExamples */,
 				8CFB6B672C6512D1007C7BAA /* Entitlements */,
-				8CA7CBC12B77AC4A008E587F /* MeowBili */,
-				8C8578A62C5A18AA00AF93D1 /* MeowBiliTests */,
-				8CC5B7412B8749BC00BAD89E /* MeowBiliUITests */,
+				8CA7CBC12B77AC4A008E587F /* KariBili */,
+				8C8578A62C5A18AA00AF93D1 /* KariBiliTests */,
+				8CC5B7412B8749BC00BAD89E /* KariBiliUITests */,
 				8C617F3F2B92334B000A3687 /* SafariExtension */,
-				B2B813822CC3D0ED00C69D17 /* MeowWidget */,
+				B2B813822CC3D0ED00C69D17 /* KariWidget */,
 				B44689CB2B4FC15A002CCEB2 /* Products */,
 				B4468A902B4FC8B7002CCEB2 /* Frameworks */,
 			);
@@ -892,22 +745,12 @@
 			children = (
 				8CA7CBC02B77AC4A008E587F /* KariBili.app */,
 				8CA7CBCF2B77AC4C008E587F /* 咔哩喵哩.app */,
-				8CC5B7402B8749BC00BAD89E /* MeowBiliUITests.xctest */,
+				8CC5B7402B8749BC00BAD89E /* KariBiliUITests.xctest */,
 				8C617F3E2B92334B000A3687 /* SafariExtension.appex */,
-				8C2DFCB52C4E6B2B003AEC67 /* MeowBiliTests.xctest */,
+				8C2DFCB52C4E6B2B003AEC67 /* KariBiliTests.xctest */,
 				B2B8137D2CC3D0ED00C69D17 /* KariWidgetExtension.appex */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		B4468A142B4FC24A002CCEB2 /* JSONReturnExamples */ = {
-			isa = PBXGroup;
-			children = (
-				B4468A152B4FC24A002CCEB2 /* Dynamic_Feed_All.json */,
-				B4468A162B4FC24A002CCEB2 /* Search_With_UP_V2.json */,
-				8CD9463A2B64CD0F005D00D0 /* Bangumi_Detail_Season.json */,
-			);
-			path = JSONReturnExamples;
 			sourceTree = "<group>";
 		};
 		B4468A902B4FC8B7002CCEB2 /* Frameworks */ = {
@@ -923,9 +766,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		8C2DFCB42C4E6B2B003AEC67 /* MeowBiliTests */ = {
+		8C2DFCB42C4E6B2B003AEC67 /* KariBiliTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 8C2DFCBE2C4E6B2C003AEC67 /* Build configuration list for PBXNativeTarget "MeowBiliTests" */;
+			buildConfigurationList = 8C2DFCBE2C4E6B2C003AEC67 /* Build configuration list for PBXNativeTarget "KariBiliTests" */;
 			buildPhases = (
 				8C2DFCB12C4E6B2B003AEC67 /* Sources */,
 				8C2DFCB22C4E6B2B003AEC67 /* Frameworks */,
@@ -936,11 +779,11 @@
 			dependencies = (
 				8C2DFCBA2C4E6B2C003AEC67 /* PBXTargetDependency */,
 			);
-			name = MeowBiliTests;
+			name = KariBiliTests;
 			packageProductDependencies = (
 			);
-			productName = MeowBiliTests;
-			productReference = 8C2DFCB52C4E6B2B003AEC67 /* MeowBiliTests.xctest */;
+			productName = KariBiliTests;
+			productReference = 8C2DFCB52C4E6B2B003AEC67 /* KariBiliTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 		8C617F3D2B92334B000A3687 /* SafariExtension */ = {
@@ -960,9 +803,9 @@
 			productReference = 8C617F3E2B92334B000A3687 /* SafariExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
-		8CA7CBBF2B77AC4A008E587F /* MeowBili */ = {
+		8CA7CBBF2B77AC4A008E587F /* KariBili */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 8CA7CBE32B77AC4D008E587F /* Build configuration list for PBXNativeTarget "MeowBili" */;
+			buildConfigurationList = 8CA7CBE32B77AC4D008E587F /* Build configuration list for PBXNativeTarget "KariBili" */;
 			buildPhases = (
 				8CA7CBBC2B77AC4A008E587F /* Sources */,
 				8CA7CBBD2B77AC4A008E587F /* Frameworks */,
@@ -977,7 +820,7 @@
 				8C617F552B92334B000A3687 /* PBXTargetDependency */,
 				B2B8138F2CC3D0F300C69D17 /* PBXTargetDependency */,
 			);
-			name = MeowBili;
+			name = KariBili;
 			packageProductDependencies = (
 				8CA7CC0A2B77AC93008E587F /* SwiftDate */,
 				8CA7CC0E2B77AC93008E587F /* ZipArchive */,
@@ -1002,9 +845,9 @@
 			productReference = 8CA7CBC02B77AC4A008E587F /* KariBili.app */;
 			productType = "com.apple.product-type.application";
 		};
-		8CA7CBCE2B77AC4C008E587F /* MeowBili Watch App */ = {
+		8CA7CBCE2B77AC4C008E587F /* KariBili Watch App */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 8CA7CBE22B77AC4D008E587F /* Build configuration list for PBXNativeTarget "MeowBili Watch App" */;
+			buildConfigurationList = 8CA7CBE22B77AC4D008E587F /* Build configuration list for PBXNativeTarget "KariBili Watch App" */;
 			buildPhases = (
 				8CA7CBCB2B77AC4C008E587F /* Sources */,
 				8CA7CBCC2B77AC4C008E587F /* Frameworks */,
@@ -1014,7 +857,7 @@
 			);
 			dependencies = (
 			);
-			name = "MeowBili Watch App";
+			name = "KariBili Watch App";
 			packageProductDependencies = (
 				8CA7CBE82B77AC8A008E587F /* SwiftDate */,
 				8CA7CBEA2B77AC8A008E587F /* SFSymbol */,
@@ -1031,13 +874,13 @@
 				8C6CC5EB2D4550E1008309E5 /* DarockFoundation */,
 				8C6CC5ED2D4550E1008309E5 /* DarockUI */,
 			);
-			productName = "MeowBili Watch App";
+			productName = "KariBili Watch App";
 			productReference = 8CA7CBCF2B77AC4C008E587F /* 咔哩喵哩.app */;
 			productType = "com.apple.product-type.application";
 		};
-		8CC5B73F2B8749BC00BAD89E /* MeowBiliUITests */ = {
+		8CC5B73F2B8749BC00BAD89E /* KariBiliUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 8CC5B74A2B8749BC00BAD89E /* Build configuration list for PBXNativeTarget "MeowBiliUITests" */;
+			buildConfigurationList = 8CC5B74A2B8749BC00BAD89E /* Build configuration list for PBXNativeTarget "KariBiliUITests" */;
 			buildPhases = (
 				8CC5B73C2B8749BC00BAD89E /* Sources */,
 				8CC5B73D2B8749BC00BAD89E /* Frameworks */,
@@ -1048,14 +891,14 @@
 			dependencies = (
 				8CC5B7472B8749BC00BAD89E /* PBXTargetDependency */,
 			);
-			name = MeowBiliUITests;
-			productName = MeowBiliUITests;
-			productReference = 8CC5B7402B8749BC00BAD89E /* MeowBiliUITests.xctest */;
+			name = KariBiliUITests;
+			productName = KariBiliUITests;
+			productReference = 8CC5B7402B8749BC00BAD89E /* KariBiliUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
-		B2B8137C2CC3D0ED00C69D17 /* MeowWidgetExtension */ = {
+		B2B8137C2CC3D0ED00C69D17 /* KariWidgetExtension */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = B2B813942CC3D0F400C69D17 /* Build configuration list for PBXNativeTarget "MeowWidgetExtension" */;
+			buildConfigurationList = B2B813942CC3D0F400C69D17 /* Build configuration list for PBXNativeTarget "KariWidgetExtension" */;
 			buildPhases = (
 				B2B813792CC3D0ED00C69D17 /* Sources */,
 				B2B8137A2CC3D0ED00C69D17 /* Frameworks */,
@@ -1065,7 +908,7 @@
 			);
 			dependencies = (
 			);
-			name = MeowWidgetExtension;
+			name = KariWidgetExtension;
 			productName = KariWidgetExtension;
 			productReference = B2B8137D2CC3D0ED00C69D17 /* KariWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
@@ -1142,11 +985,11 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				8CA7CBBF2B77AC4A008E587F /* MeowBili */,
-				8CA7CBCE2B77AC4C008E587F /* MeowBili Watch App */,
-				8C2DFCB42C4E6B2B003AEC67 /* MeowBiliTests */,
-				8CC5B73F2B8749BC00BAD89E /* MeowBiliUITests */,
-				B2B8137C2CC3D0ED00C69D17 /* MeowWidgetExtension */,
+				8CA7CBBF2B77AC4A008E587F /* KariBili */,
+				8CA7CBCE2B77AC4C008E587F /* KariBili Watch App */,
+				8C2DFCB42C4E6B2B003AEC67 /* KariBiliTests */,
+				8CC5B73F2B8749BC00BAD89E /* KariBiliUITests */,
+				B2B8137C2CC3D0ED00C69D17 /* KariWidgetExtension */,
 				8C617F3D2B92334B000A3687 /* SafariExtension */,
 				8C82F8202BB709E1009AEFD2 /* Atlantic75 Alternative Destribution */,
 				8C72EA4D2D7D76F90091F17F /* KentYe Alternative Destribution */,
@@ -1230,7 +1073,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8C8578A72C5A18AA00AF93D1 /* MeowBiliTests.swift in Sources */,
+				8C8578A72C5A18AA00AF93D1 /* KariBiliTests.swift in Sources */,
 				C10323010000000000000005 /* VideoPlaybackURLTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1387,7 +1230,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8CC5B7432B8749BC00BAD89E /* MeowBiliUITests.swift in Sources */,
+				8CC5B7432B8749BC00BAD89E /* KariBiliUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1395,8 +1238,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B2B813842CC3D0ED00C69D17 /* MeowWidgetBundle.swift in Sources */,
-				B2B813882CC3D0ED00C69D17 /* MeowWidget.swift in Sources */,
+				B2B813842CC3D0ED00C69D17 /* KariWidgetBundle.swift in Sources */,
+				B2B813882CC3D0ED00C69D17 /* KariWidget.swift in Sources */,
 				8C2E9FE0304DC7E5001E56EA /* ColorThief.swift in Sources */,
 				B2B813992CC3D22800C69D17 /* BiliBiliAPIService.swift in Sources */,
 			);
@@ -1407,12 +1250,12 @@
 /* Begin PBXTargetDependency section */
 		07A35BB12F3AF95500F93EE3 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 8CA7CBBF2B77AC4A008E587F /* MeowBili */;
+			target = 8CA7CBBF2B77AC4A008E587F /* KariBili */;
 			targetProxy = 07A35BB22F3AF95500F93EE3 /* PBXContainerItemProxy */;
 		};
 		8C2DFCBA2C4E6B2C003AEC67 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 8CA7CBBF2B77AC4A008E587F /* MeowBili */;
+			target = 8CA7CBBF2B77AC4A008E587F /* KariBili */;
 			targetProxy = 8C2DFCB92C4E6B2C003AEC67 /* PBXContainerItemProxy */;
 		};
 		8C617F552B92334B000A3687 /* PBXTargetDependency */ = {
@@ -1422,32 +1265,32 @@
 		};
 		8C622BCF2E91907600FF6950 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 8CA7CBBF2B77AC4A008E587F /* MeowBili */;
+			target = 8CA7CBBF2B77AC4A008E587F /* KariBili */;
 			targetProxy = 8C622BD02E91907600FF6950 /* PBXContainerItemProxy */;
 		};
 		8C72EA4E2D7D76F90091F17F /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 8CA7CBBF2B77AC4A008E587F /* MeowBili */;
+			target = 8CA7CBBF2B77AC4A008E587F /* KariBili */;
 			targetProxy = 8C72EA4F2D7D76F90091F17F /* PBXContainerItemProxy */;
 		};
 		8C82F8262BB709F3009AEFD2 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 8CA7CBBF2B77AC4A008E587F /* MeowBili */;
+			target = 8CA7CBBF2B77AC4A008E587F /* KariBili */;
 			targetProxy = 8C82F8252BB709F3009AEFD2 /* PBXContainerItemProxy */;
 		};
 		8CA7CBD22B77AC4C008E587F /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 8CA7CBCE2B77AC4C008E587F /* MeowBili Watch App */;
+			target = 8CA7CBCE2B77AC4C008E587F /* KariBili Watch App */;
 			targetProxy = 8CA7CBD12B77AC4C008E587F /* PBXContainerItemProxy */;
 		};
 		8CC5B7472B8749BC00BAD89E /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 8CA7CBBF2B77AC4A008E587F /* MeowBili */;
+			target = 8CA7CBBF2B77AC4A008E587F /* KariBili */;
 			targetProxy = 8CC5B7462B8749BC00BAD89E /* PBXContainerItemProxy */;
 		};
 		B2B8138F2CC3D0F300C69D17 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = B2B8137C2CC3D0ED00C69D17 /* MeowWidgetExtension */;
+			target = B2B8137C2CC3D0ED00C69D17 /* KariWidgetExtension */;
 			targetProxy = B2B8138E2CC3D0F300C69D17 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -1521,12 +1364,12 @@
 				CODE_SIGN_ENTITLEMENTS = Entitlements/Alternative.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2142;
-				DEVELOPMENT_ASSET_PATHS = "\"MeowBili/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"KariBili/Preview Content\"";
 				DEVELOPMENT_TEAM = K9LDK6LF4H;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MeowBili/Info.plist;
+				INFOPLIST_FILE = KariBili/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "咔哩喵哩";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
@@ -1553,7 +1396,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "MeowBili/MeowBili-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "KariBili/KariBili-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,6";
 				VALIDATE_PRODUCT = YES;
@@ -1568,13 +1411,13 @@
 				CODE_SIGN_ENTITLEMENTS = "Entitlements/Watch Alternative.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2142;
-				DEVELOPMENT_ASSET_PATHS = "\"MeowBili/Preview\\ Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"KariBili/Preview\\ Content\"";
 				DEVELOPMENT_TEAM = K9LDK6LF4H;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				FRAMEWORK_SEARCH_PATHS = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "MeowBili-Watch-App-Info.plist";
+				INFOPLIST_FILE = "KariBili-Watch-App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "咔哩喵哩";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
@@ -1590,7 +1433,7 @@
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "MeowBili/MeowBili-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "KariBili/KariBili-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				SYSTEM_FRAMEWORK_SEARCH_PATHS = "";
 				TARGETED_DEVICE_FAMILY = 4;
@@ -1610,7 +1453,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.darock.MeowBiliTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.darock.KariBiliTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1633,7 +1476,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.darock.MeowBiliUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.darock.KariBiliUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1643,7 +1486,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = MeowBili;
+				TEST_TARGET_NAME = KariBili;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = "EricTerminal Alternative";
@@ -1657,7 +1500,7 @@
 				CURRENT_PROJECT_VERSION = 2142;
 				DEVELOPMENT_TEAM = K9LDK6LF4H;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MeowWidget/Info.plist;
+				INFOPLIST_FILE = KariWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "咔哩喵哩";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -1812,7 +1655,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.darock.MeowBiliTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.darock.KariBiliTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1835,7 +1678,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.darock.MeowBiliTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.darock.KariBiliTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1859,7 +1702,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.darock.MeowBiliTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.darock.KariBiliTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -2005,12 +1848,12 @@
 				CODE_SIGN_ENTITLEMENTS = Entitlements/Alternative.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2142;
-				DEVELOPMENT_ASSET_PATHS = "\"MeowBili/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"KariBili/Preview Content\"";
 				DEVELOPMENT_TEAM = 3DACY9WXX6;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MeowBili/Info.plist;
+				INFOPLIST_FILE = KariBili/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "咔哩喵哩";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
@@ -2037,7 +1880,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "MeowBili/MeowBili-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "KariBili/KariBili-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,6";
 				VALIDATE_PRODUCT = YES;
@@ -2052,13 +1895,13 @@
 				CODE_SIGN_ENTITLEMENTS = "Entitlements/Watch Alternative.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2142;
-				DEVELOPMENT_ASSET_PATHS = "\"MeowBili/Preview\\ Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"KariBili/Preview\\ Content\"";
 				DEVELOPMENT_TEAM = 3DACY9WXX6;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				FRAMEWORK_SEARCH_PATHS = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "MeowBili-Watch-App-Info.plist";
+				INFOPLIST_FILE = "KariBili-Watch-App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "咔哩喵哩";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
@@ -2075,7 +1918,7 @@
 				SKIP_INSTALL = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DAROCK_ALT;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "MeowBili/MeowBili-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "KariBili/KariBili-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				SYSTEM_FRAMEWORK_SEARCH_PATHS = "";
 				TARGETED_DEVICE_FAMILY = 4;
@@ -2095,7 +1938,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.darock.MeowBiliTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.darock.KariBiliTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -2118,7 +1961,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.darock.MeowBiliUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.darock.KariBiliUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -2128,7 +1971,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = MeowBili;
+				TEST_TARGET_NAME = KariBili;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = "Darock Alternative";
@@ -2142,7 +1985,7 @@
 				CURRENT_PROJECT_VERSION = 2142;
 				DEVELOPMENT_TEAM = 3DACY9WXX6;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MeowWidget/Info.plist;
+				INFOPLIST_FILE = KariWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "咔哩喵哩";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -2335,12 +2178,12 @@
 				CODE_SIGN_ENTITLEMENTS = Entitlements/Alternative.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2142;
-				DEVELOPMENT_ASSET_PATHS = "\"MeowBili/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"KariBili/Preview Content\"";
 				DEVELOPMENT_TEAM = W6D36R8RMG;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MeowBili/Info.plist;
+				INFOPLIST_FILE = KariBili/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "咔哩喵哩";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
@@ -2367,7 +2210,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "MeowBili/MeowBili-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "KariBili/KariBili-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,6";
 				VALIDATE_PRODUCT = YES;
@@ -2382,13 +2225,13 @@
 				CODE_SIGN_ENTITLEMENTS = "Entitlements/Watch Alternative.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2142;
-				DEVELOPMENT_ASSET_PATHS = "\"MeowBili/Preview\\ Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"KariBili/Preview\\ Content\"";
 				DEVELOPMENT_TEAM = W6D36R8RMG;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				FRAMEWORK_SEARCH_PATHS = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "MeowBili-Watch-App-Info.plist";
+				INFOPLIST_FILE = "KariBili-Watch-App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "咔哩喵哩";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
@@ -2404,7 +2247,7 @@
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "MeowBili/MeowBili-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "KariBili/KariBili-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				SYSTEM_FRAMEWORK_SEARCH_PATHS = "";
 				TARGETED_DEVICE_FAMILY = 4;
@@ -2424,7 +2267,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.darock.MeowBiliTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.darock.KariBiliTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -2447,7 +2290,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.darock.MeowBiliUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.darock.KariBiliUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -2457,7 +2300,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = MeowBili;
+				TEST_TARGET_NAME = KariBili;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = "KentYe Alternative";
@@ -2471,7 +2314,7 @@
 				CURRENT_PROJECT_VERSION = 2142;
 				DEVELOPMENT_TEAM = W6D36R8RMG;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MeowWidget/Info.plist;
+				INFOPLIST_FILE = KariWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "咔哩喵哩";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -2644,12 +2487,12 @@
 				CODE_SIGN_ENTITLEMENTS = Entitlements/Alternative.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2142;
-				DEVELOPMENT_ASSET_PATHS = "\"MeowBili/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"KariBili/Preview Content\"";
 				DEVELOPMENT_TEAM = MU2GGQV46U;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MeowBili/Info.plist;
+				INFOPLIST_FILE = KariBili/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "咔哩喵哩";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
@@ -2676,7 +2519,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "MeowBili/MeowBili-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "KariBili/KariBili-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,6";
 				VALIDATE_PRODUCT = YES;
@@ -2691,13 +2534,13 @@
 				CODE_SIGN_ENTITLEMENTS = "Entitlements/Watch Alternative.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2142;
-				DEVELOPMENT_ASSET_PATHS = "\"MeowBili/Preview\\ Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"KariBili/Preview\\ Content\"";
 				DEVELOPMENT_TEAM = MU2GGQV46U;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				FRAMEWORK_SEARCH_PATHS = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "MeowBili-Watch-App-Info.plist";
+				INFOPLIST_FILE = "KariBili-Watch-App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "咔哩喵哩";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
@@ -2713,7 +2556,7 @@
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "MeowBili/MeowBili-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "KariBili/KariBili-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				SYSTEM_FRAMEWORK_SEARCH_PATHS = "";
 				TARGETED_DEVICE_FAMILY = 4;
@@ -2732,7 +2575,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.darock.MeowBiliUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.darock.KariBiliUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -2742,7 +2585,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = MeowBili;
+				TEST_TARGET_NAME = KariBili;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = "Atlantic75 Alternative";
@@ -2816,15 +2659,15 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = Entitlements/MeowBili.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Entitlements/KariBili.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2142;
-				DEVELOPMENT_ASSET_PATHS = "\"MeowBili/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"KariBili/Preview Content\"";
 				DEVELOPMENT_TEAM = B57D8PP775;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MeowBili/Info.plist;
+				INFOPLIST_FILE = KariBili/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "咔哩喵哩";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
@@ -2851,7 +2694,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "MeowBili/MeowBili-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "KariBili/KariBili-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,6";
 			};
@@ -2863,15 +2706,15 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = Entitlements/MeowBili.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Entitlements/KariBili.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2142;
-				DEVELOPMENT_ASSET_PATHS = "\"MeowBili/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"KariBili/Preview Content\"";
 				DEVELOPMENT_TEAM = B57D8PP775;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MeowBili/Info.plist;
+				INFOPLIST_FILE = KariBili/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "咔哩喵哩";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
@@ -2898,7 +2741,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "MeowBili/MeowBili-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "KariBili/KariBili-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,6";
 				VALIDATE_PRODUCT = YES;
@@ -2913,13 +2756,13 @@
 				CODE_SIGN_ENTITLEMENTS = "Entitlements/Watch Debug.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2142;
-				DEVELOPMENT_ASSET_PATHS = "\"MeowBili/Preview\\ Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"KariBili/Preview\\ Content\"";
 				DEVELOPMENT_TEAM = B57D8PP775;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				FRAMEWORK_SEARCH_PATHS = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "MeowBili-Watch-App-Info.plist";
+				INFOPLIST_FILE = "KariBili-Watch-App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "咔哩喵哩";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
@@ -2935,7 +2778,7 @@
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "MeowBili/MeowBili-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "KariBili/KariBili-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				SYSTEM_FRAMEWORK_SEARCH_PATHS = "";
 				TARGETED_DEVICE_FAMILY = 4;
@@ -2952,13 +2795,13 @@
 				CODE_SIGN_ENTITLEMENTS = "Entitlements/Watch Release.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2142;
-				DEVELOPMENT_ASSET_PATHS = "\"MeowBili/Preview\\ Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"KariBili/Preview\\ Content\"";
 				DEVELOPMENT_TEAM = B57D8PP775;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				FRAMEWORK_SEARCH_PATHS = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "MeowBili-Watch-App-Info.plist";
+				INFOPLIST_FILE = "KariBili-Watch-App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "咔哩喵哩";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
@@ -2974,7 +2817,7 @@
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "MeowBili/MeowBili-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "KariBili/KariBili-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				SYSTEM_FRAMEWORK_SEARCH_PATHS = "";
 				TARGETED_DEVICE_FAMILY = 4;
@@ -2993,7 +2836,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.darock.MeowBiliUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.darock.KariBiliUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -3003,7 +2846,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = MeowBili;
+				TEST_TARGET_NAME = KariBili;
 			};
 			name = Debug;
 		};
@@ -3016,7 +2859,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.darock.MeowBiliUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.darock.KariBiliUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -3026,7 +2869,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = MeowBili;
+				TEST_TARGET_NAME = KariBili;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -3040,7 +2883,7 @@
 				CURRENT_PROJECT_VERSION = 2142;
 				DEVELOPMENT_TEAM = B57D8PP775;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MeowWidget/Info.plist;
+				INFOPLIST_FILE = KariWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "咔哩喵哩";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -3070,7 +2913,7 @@
 				CURRENT_PROJECT_VERSION = 2142;
 				DEVELOPMENT_TEAM = B57D8PP775;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MeowWidget/Info.plist;
+				INFOPLIST_FILE = KariWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "咔哩喵哩";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -3101,7 +2944,7 @@
 				CURRENT_PROJECT_VERSION = 2142;
 				DEVELOPMENT_TEAM = MU2GGQV46U;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MeowWidget/Info.plist;
+				INFOPLIST_FILE = KariWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "咔哩喵哩";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -3265,7 +3108,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		8C2DFCBE2C4E6B2C003AEC67 /* Build configuration list for PBXNativeTarget "MeowBiliTests" */ = {
+		8C2DFCBE2C4E6B2C003AEC67 /* Build configuration list for PBXNativeTarget "KariBiliTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				8C2DFCBB2C4E6B2C003AEC67 /* Debug */,
@@ -3330,7 +3173,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		8CA7CBE22B77AC4D008E587F /* Build configuration list for PBXNativeTarget "MeowBili Watch App" */ = {
+		8CA7CBE22B77AC4D008E587F /* Build configuration list for PBXNativeTarget "KariBili Watch App" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				8CA7CBE02B77AC4D008E587F /* Debug */,
@@ -3343,7 +3186,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		8CA7CBE32B77AC4D008E587F /* Build configuration list for PBXNativeTarget "MeowBili" */ = {
+		8CA7CBE32B77AC4D008E587F /* Build configuration list for PBXNativeTarget "KariBili" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				8CA7CBDD2B77AC4D008E587F /* Debug */,
@@ -3356,7 +3199,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		8CC5B74A2B8749BC00BAD89E /* Build configuration list for PBXNativeTarget "MeowBiliUITests" */ = {
+		8CC5B74A2B8749BC00BAD89E /* Build configuration list for PBXNativeTarget "KariBiliUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				8CC5B7482B8749BC00BAD89E /* Debug */,
@@ -3369,7 +3212,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		B2B813942CC3D0F400C69D17 /* Build configuration list for PBXNativeTarget "MeowWidgetExtension" */ = {
+		B2B813942CC3D0F400C69D17 /* Build configuration list for PBXNativeTarget "KariWidgetExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				B2B813912CC3D0F300C69D17 /* Debug */,

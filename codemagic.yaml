@@ -5,19 +5,19 @@ workflows:
     instance_type: mac_mini_m2
     environment:
       vars:
-        SCHEME: MeowBili
+        SCHEME: KariBili
         CONFIG: "Darock Alternative"
       xcode: 26.4
     scripts:
       - name: Patch Swift 6 API changes
         script: |
-          sed -i '' 's/await withTaskGroup { group in/await withTaskGroup(of: Void.self) { group in/' MeowWidget/MeowWidget.swift
+          sed -i '' 's/await withTaskGroup { group in/await withTaskGroup(of: Void.self) { group in/' KariWidget/KariWidget.swift
           echo "--- verify patch ---"
-          grep -n "withTaskGroup" MeowWidget/MeowWidget.swift
+          grep -n "withTaskGroup" KariWidget/KariWidget.swift
       - name: Sanity check
         script: |
-          grep -c 'seekTapViaUIKit' MeowBili/Video/VideoPlayerView.swift || true
-          grep -c 'coldStartFeedTop' MeowBili/InMain/MainView.swift || true
+          grep -c 'seekTapViaUIKit' KariBili/Video/VideoPlayerView.swift || true
+          grep -c 'coldStartFeedTop' KariBili/InMain/MainView.swift || true
       - name: Archive app
         script: |
           set -o pipefail

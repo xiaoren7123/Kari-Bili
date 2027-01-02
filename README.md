@@ -31,12 +31,12 @@
 ## 本地编译源码
 
 环境要求：macOS、Xcode 26.4 或更高版本。
-用 Xcode 打开 `DarockBili.xcodeproj`，选择 `MeowBili` Scheme 和 `Darock Alternative` Configuration 即可编译；也可以使用下方命令生成未签名归档：
+用 Xcode 打开 `DarockBili.xcodeproj`，选择 `KariBili` Scheme 和 `Darock Alternative` Configuration 即可编译；也可以使用下方命令生成未签名归档：
 
 ```bash
 xcodebuild archive \
   -project DarockBili.xcodeproj \
-  -scheme MeowBili \
+  -scheme KariBili \
   -configuration "Darock Alternative" \
   -destination "generic/platform=iOS" \
   -archivePath KariBili.xcarchive \
