@@ -45,12 +45,6 @@ xcodebuild archive \
   CODE_SIGN_IDENTITY=""
 ```
 
-仓库中的 `codemagic.yaml` 提供了可直接运行的 `ios-unsigned` 工作流，构建完成后会通过 `package_ipa.py` 输出 `KariBili-unsigned.ipa`。
-
-## Build 号
-
-工程使用 `ci/build-number.py` 维护 Build 号，记录在 `.build-number.json` 中：修复类提交按 `Build-Bump: 1` 累计，新功能类提交按 `Build-Bump: 10` 累计；出包前运行脚本并提交更新即可。
-
 ## 开源协议
 
 本项目沿用 GNU General Public License v3.0（见 `LICENSE`）。上游喵哩喵哩项目由 Darock-Studio 开发，原始仓库为 <https://github.com/Darock-Studio/Darock-Bili>。
